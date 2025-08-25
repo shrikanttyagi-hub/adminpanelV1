@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import "./sidebar.scss";
-import logoImage from "../../assets/getpaisa.png";
 import Image from "next/image";
 
 export default function Sidebar() {
@@ -16,7 +15,7 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-header">
         <Image 
-            src={logoImage} 
+            src="/assets/getpaisa.png"
             alt="GetPaisa Logo" 
             width={160}   // required
             height={50}   // required

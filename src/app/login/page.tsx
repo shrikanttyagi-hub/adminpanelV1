@@ -4,6 +4,9 @@ import { useForm } from "react-hook-form";
 import Button from '../ui/atoms/button/button'
 import { FaFacebook } from "react-icons/fa";
 import { AiFillGoogleCircle } from "react-icons/ai";
+import { useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
+import { login } from "@/services/operations/authApi";
 
 
 type LoginForm = {
@@ -13,10 +16,12 @@ type LoginForm = {
 
 export default function LoginPage() {
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>();
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-  const onSubmit = (data: LoginForm) => {
+  const onSubmit = async (data: LoginForm) => {
     console.log("Login Data:", data);
-    // TODO: Call API for login
+    await dispatch<any>(login(data,router));
   };
 
   return (
@@ -26,10 +31,8 @@ export default function LoginPage() {
           <h1 className="text-3xl text-[#143b5f] font-bold">Lets get you signed in</h1>
 
           <div className="flex gap-7">
-            {/* <button  className="outline-1 outline-black/40 flex gap-2 items-center p-2 px-7 rounded-[5px] font-bold shadow-lg cursor-pointer"> <FaFacebook /> Sign in with Facebook </button>
-            <button  className="outline-1 outline-black/40 flex gap-2 items-center p-2 px-7 rounded-[5px] font-bold shadow-lg curso"> <AiFillGoogleCircle /> Sign in with Google</button> */}
-
-            <Button text="Sign in with google" className="sign-in-button" />
+            <Button text="Sign in with facebook" className="sign-in-button" icon={<FaFacebook size={20}/>} />
+            <Button text="Sign in with google" className="sign-in-button" icon={<AiFillGoogleCircle size={20}/>} />
           </div>
 
           <div className="flex items-center gap-2 opacity-75">

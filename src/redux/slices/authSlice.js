@@ -1,0 +1,26 @@
+"use client";
+
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = {
+    token : null,
+    loading: false,
+    // signupData:null
+};
+
+const authSlice = createSlice({
+    name:"auth",
+    initialState: initialState,
+    reducers: {
+        setToken(state , value) {
+            state.token = value.payload;
+            localStorage.setItem("token", JSON.stringify(value.payload));
+        },
+        setLoading(state , value) {
+            state.loading = value.payload;
+        },
+    },
+})
+
+export const {setToken , setLoading } = authSlice.actions;
+export default authSlice.reducer;
